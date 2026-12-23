@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Agent Session Receipt</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f5;--fg:#1a1f1c;--dim:#5c665f;--line:#cfd5d0;--card:#fff;--yes:#b3261e;--no:#17693a;--unknown:#855300}
+@media(prefers-color-scheme:dark){:root{--bg:#131614;--fg:#e8ece9;--dim:#9ba69f;--line:#343b36;--card:#1b1f1c;--yes:#ff8a80;--no:#6fd598;--unknown:#f2b84b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:48px 16px}h1{font-size:1.75rem;line-height:1.2;margin:0 0 8px}h2{font-size:1rem;margin:28px 0 4px}
+p{margin:0 0 12px}.dim{color:var(--dim);font-size:.9rem}
+#drop{display:block;margin:24px 0 12px;padding:32px 16px;border:2px dashed var(--line);border-radius:8px;background:var(--card);text-align:center;cursor:pointer}
+#drop.over,#drop:focus-within{border-color:var(--fg)}#file{position:absolute;opacity:0;width:1px;height:1px}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer}
+#out{margin-top:32px;border-top:1px solid var(--line);padding-top:24px}#answer{font-size:2rem;font-weight:700;line-height:1.2;margin:0 0 6px}
+.yes{color:var(--yes)}.no{color:var(--no)}.unknown{color:var(--unknown)}
+ul{list-style:none;margin:0;padding:0}li{padding:10px 0;border-bottom:1px solid var(--line)}code{font:.875rem/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}li .dim{display:block}
+</style>
+<main>
+<h1>Did your agent change code after its last passing check?</h1>
+<p>Drop in a Claude Code session log. It stays in your browser.</p>
+<label id="drop"><input id="file" type="file" accept=".jsonl,.txt"><strong>Drop a .jsonl log or .txt export here</strong> or click to choose<br><span class="dim">The .jsonl log gives the best answer. The .txt export hides most commands.</span></label>
+<button id="sample" type="button">Try a made-up sample</button>
+<section id="out" aria-live="polite" hidden></section>
+</main>
+<script type="module" src="app.js"></script>
+</html>
